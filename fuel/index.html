@@ -1,0 +1,820 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>יומן תדלוק</title>
+<meta name="theme-color" content="#1f6f5c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="תדלוק">
+<style>
+:root{
+  --bg:#f4f5f2; --card:#ffffff; --ink:#1c2420; --muted:#66706b; --line:#dfe3df;
+  --accent:#1f6f5c; --accent-ink:#ffffff; --soft:#e6f1ed;
+  --warn:#9a5b00; --warn-bg:#fff4dc; --bad:#b3261e; --bad-bg:#fde8e6;
+  --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121614; --card:#1c211f; --ink:#e7ece9; --muted:#9aa5a0; --line:#2e3532;
+    --accent:#4fb79b; --accent-ink:#0d1a16; --soft:#1f2e29;
+    --warn:#f2b54a; --warn-bg:#33280f; --bad:#ff8a80; --bad-bg:#3a1a18;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Arial,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--accent);color:var(--accent-ink);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px}
+header h1{font-size:19px;margin:0;flex:1}
+#sync{font-size:13px;opacity:.9}
+main{max-width:640px;margin:0 auto;padding:14px 16px}
+.view{display:none}.view.on{display:block}
+h2{font-size:18px;margin:6px 0 12px}
+h3{font-size:15px;margin:18px 0 8px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:12px}
+label{display:block;font-size:14px;color:var(--muted);margin:12px 0 5px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:46px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.big{font-size:22px;font-weight:600;letter-spacing:.5px}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink);font:inherit;padding:9px 4px;border-radius:8px;min-height:40px}
+.seg button.on{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;padding:8px 13px;border-radius:999px;min-height:40px}
+.chips button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:16px;color:var(--ink)}
+.check input{width:24px;height:24px;min-height:0;accent-color:var(--accent)}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:700;font-size:17px;padding:14px;margin-top:16px;min-height:52px}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn.danger{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+.btn:disabled{opacity:.5}
+.hint{font-size:13px;color:var(--muted);margin-top:5px}
+.note{border-radius:10px;padding:10px 12px;font-size:14px;margin-top:10px}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+.note.bad{background:var(--bad-bg);color:var(--bad)}
+.note.ok{background:var(--soft);color:var(--accent)}
+.fill{cursor:pointer}
+.fill .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.fill .who{font-weight:700}
+.fill .meta{font-size:14px;color:var(--muted)}
+.fill .res{margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;font-size:14px}
+.fill .res b{font-size:17px;color:var(--ink)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--accent);margin-inline-start:4px;vertical-align:middle}
+.tag.warn{background:var(--warn-bg);color:var(--warn)}
+.tag.bad{background:var(--bad-bg);color:var(--bad)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.stat .v{font-size:22px;font-weight:700}
+.stat .k{font-size:13px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:var(--accent);margin-top:4px}
+.sub td{color:var(--muted);font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;padding:8px 2px 9px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:60px}
+nav button svg{width:24px;height:24px}
+nav button.on{color:var(--accent);font-weight:700}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:15px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none;max-width:calc(100% - 32px)}
+.toast.on{opacity:1}
+.empty{text-align:center;color:var(--muted);padding:30px 10px}
+a{color:var(--accent)}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.price-row:last-child{border-bottom:0}
+.linkbtn{background:none;border:0;color:var(--accent);font:inherit;padding:4px;text-decoration:underline}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">יומן תדלוק</h1>
+  <span id="sync"></span>
+</header>
+
+<main>
+  <!-- הגדרה ראשונה -->
+  <section class="view" id="v-setup">
+    <h2>ברוכים הבאים</h2>
+    <div class="card">
+      <label for="s-url">קישור החיבור לגיליון</label>
+      <input id="s-url" type="url" dir="ltr" placeholder="https://script.google.com/macros/s/.../exec">
+      <div class="hint">מקבלים אותו ממי שהקים את הגיליון. אם נכנסתם מקישור הגדרה, הוא כבר ממולא.</div>
+      <label for="s-driver">מי את/ה?</label>
+      <input id="s-driver" list="drivers-list" placeholder="השם שלך">
+      <div class="hint">הטלפון יזכור, ויופיע ליד כל תדלוק שתרשמו.</div>
+      <button class="btn" id="s-save">התחלה</button>
+    </div>
+  </section>
+
+  <!-- הוספה / עריכה -->
+  <section class="view" id="v-add">
+    <form id="f" class="card" autocomplete="off" novalidate>
+      <div id="f-edit-note" class="note ok" hidden>עריכת תדלוק קיים</div>
+      <div id="f-geo" class="hint" hidden></div>
+
+      <label>חברת דלק</label>
+      <div class="chips" id="f-company"></div>
+      <input id="f-company-other" placeholder="שם החברה" hidden style="margin-top:8px">
+
+      <label for="f-station">תחנה</label>
+      <input id="f-station" list="stations-list" placeholder="למשל: יטבתה">
+      <datalist id="stations-list"></datalist>
+
+      <div class="row">
+        <div>
+          <label for="f-liters">ליטרים</label>
+          <input id="f-liters" class="big" type="number" inputmode="decimal" step="0.01" min="0" placeholder="0.00">
+        </div>
+        <div>
+          <label for="f-odo">מד קילומטרים</label>
+          <input id="f-odo" class="big" type="number" inputmode="numeric" step="1" min="0" placeholder="0">
+        </div>
+      </div>
+      <div id="f-odo-hint" class="hint"></div>
+
+      <label class="check"><input type="checkbox" id="f-full" checked> מילאתי מיכל מלא</label>
+      <div class="hint">אם לא מילאתם עד הסוף, בטלו את הסימון. החישוב יחכה לתדלוק המלא הבא.</div>
+
+      <label>תשלום</label>
+      <div class="seg" id="f-pay">
+        <button type="button" data-v="דלקן">דלקן</button>
+        <button type="button" data-v="מזומן">מזומן / אשראי</button>
+      </div>
+      <div id="f-price-wrap" hidden>
+        <label for="f-price">מחיר לליטר (מהחשבונית)</label>
+        <input id="f-price" type="number" inputmode="decimal" step="0.01" min="0" placeholder="₪">
+      </div>
+      <div id="f-dalkan-info" class="hint"></div>
+
+      <div class="row">
+        <div>
+          <label for="f-date">תאריך</label>
+          <input id="f-date" type="date">
+        </div>
+        <div>
+          <label for="f-driver">נהג</label>
+          <input id="f-driver" list="drivers-list">
+        </div>
+      </div>
+
+      <label>סוג הנסיעה מאז התדלוק הקודם (לא חובה)</label>
+      <div class="seg" id="f-drive">
+        <button type="button" data-v="עיר">עיר</button>
+        <button type="button" data-v="מעורב">מעורב</button>
+        <button type="button" data-v="בין-עירוני">בין-עירוני</button>
+      </div>
+
+      <label for="f-note">הערה (לא חובה)</label>
+      <input id="f-note" placeholder="">
+
+      <div id="f-err" class="note bad" hidden></div>
+      <button class="btn" type="submit" id="f-submit">שמירה</button>
+      <button class="btn ghost" type="button" id="f-cancel" hidden>ביטול</button>
+      <button class="btn danger" type="button" id="f-delete" hidden>מחיקת התדלוק</button>
+    </form>
+  </section>
+
+  <!-- רשימה -->
+  <section class="view" id="v-list">
+    <div id="list-flags"></div>
+    <div id="list"></div>
+  </section>
+
+  <!-- סיכום -->
+  <section class="view" id="v-sum">
+    <div id="sum"></div>
+  </section>
+
+  <!-- הגדרות -->
+  <section class="view" id="v-set">
+    <h2>מחיר דלקן לפי חודש</h2>
+    <div class="card">
+      <div class="row">
+        <div><label for="p-month">חודש</label><input id="p-month" type="month"></div>
+        <div><label for="p-price">₪ לליטר</label><input id="p-price" type="number" inputmode="decimal" step="0.01" min="0"></div>
+      </div>
+      <button class="btn" id="p-save">שמירת מחיר</button>
+      <h3>מחירים שמורים</h3>
+      <div id="p-list"></div>
+    </div>
+
+    <h2>הטלפון הזה</h2>
+    <div class="card">
+      <label for="c-driver">הנהג בטלפון הזה</label>
+      <input id="c-driver" list="drivers-list">
+      <label for="c-url">קישור החיבור לגיליון</label>
+      <input id="c-url" type="url" dir="ltr">
+      <button class="btn" id="c-save">שמירה</button>
+      <button class="btn ghost" id="c-share">שליחת קישור הגדרה לנהג אחר</button>
+      <div class="hint">הקישור מגדיר את החיבור בטלפון של הנהג השני. שלחו אותו רק לנהגים, כי מי שמחזיק בו יכול לכתוב לגיליון.</div>
+    </div>
+
+    <h2>התקנה על מסך הבית</h2>
+    <div class="card hint" style="font-size:14px">
+      <b>אייפון (Safari):</b> כפתור השיתוף ← "הוסף למסך הבית".<br>
+      <b>אנדרואיד (Chrome):</b> תפריט ⋮ ← "הוספה למסך הבית" / "התקנת אפליקציה".
+    </div>
+  </section>
+</main>
+
+<datalist id="drivers-list"></datalist>
+
+<nav id="nav" hidden>
+  <button data-v="add" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>תדלוק</button>
+  <button data-v="list"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>היסטוריה</button>
+  <button data-v="sum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>השוואה</button>
+  <button data-v="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>הגדרות</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= הגדרות ================= */
+var DEFAULT_COMPANIES = ['פז','סונול','דלק','דור אלון','Ten'];
+var OUTLIER = 0.25;        // סטייה של יותר מ-25% מהחציון = חריגה
+var NEAR_METERS = 400;     // מרחק לזיהוי תחנה שכבר ביקרתם בה
+var MIN_FOR_COMPARE = 3;   // כמה מדידות צריך כדי שהשוואה תהיה אמינה
+
+/* ================= אחסון מקומי (עטוף ב-try) ================= */
+function lsGet(k, d){ try{ var v = localStorage.getItem('fuel.'+k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } }
+function lsSet(k, v){ try{ localStorage.setItem('fuel.'+k, JSON.stringify(v)); }catch(e){} }
+
+var state = {
+  url: lsGet('url', ''),
+  driver: lsGet('driver', ''),
+  pay: lsGet('pay', 'דלקן'),
+  fills: lsGet('cache.fills', []),
+  prices: lsGet('cache.prices', {}),
+  queue: lsGet('queue', []),   // פעולות שעוד לא נשלחו (אין קליטה בתחנה)
+  editing: null,
+  geo: null
+};
+
+var $ = function(id){ return document.getElementById(id); };
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function num(v){ var n = parseFloat(String(v).replace(',', '.')); return isFinite(n) ? n : null; }
+function fmt(n, d){ return n == null || !isFinite(n) ? '–' : n.toLocaleString('he-IL', {minimumFractionDigits:d, maximumFractionDigits:d}); }
+function today(){ var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0,10); }
+function fmtDate(s){ if(!s) return ''; var p = s.split('-'); return p[2]+'.'+p[1]+'.'+p[0].slice(2); }
+function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2600); }
+
+/* ================= חיבור לגיליון ================= */
+function api(body){
+  if(!body){
+    return fetch(state.url + (state.url.indexOf('?') < 0 ? '?' : '&') + 'action=list', {redirect:'follow'}).then(function(r){ return r.json(); });
+  }
+  // text/plain כדי להימנע מבקשת preflight שגוגל לא תומך בה
+  return fetch(state.url, {method:'POST', redirect:'follow', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body)})
+    .then(function(r){ return r.json(); })
+    .then(function(res){ if(res.ok === false) throw new Error(res.error || 'שגיאה'); return res; });
+}
+
+function applyData(res){
+  if(res && res.fills){
+    state.fills = res.fills;
+    state.prices = res.prices || {};
+    lsSet('cache.fills', state.fills);
+    lsSet('cache.prices', state.prices);
+  }
+}
+
+function setSync(txt){ $('sync').textContent = txt; }
+
+var syncing = false, again = false;
+function sync(){
+  if(!state.url) return Promise.resolve();
+  if(syncing){ again = true; return Promise.resolve(); }
+  again = false;
+  syncing = true;
+  setSync('מסנכרן…');
+  var chain = Promise.resolve();
+  var q = state.queue.slice();
+  q.forEach(function(op){
+    chain = chain.then(function(){
+      return api(op).then(function(res){
+        applyData(res);
+        state.queue = state.queue.filter(function(x){ return x._qid !== op._qid; });
+        lsSet('queue', state.queue);
+      });
+    });
+  });
+  return chain
+    .then(function(){ return q.length ? null : api().then(applyData); })
+    .then(function(){ setSync(''); })
+    .then(function(){ return true; }, function(){ setSync(state.queue.length ? 'אין חיבור · ' + state.queue.length + ' ממתינים' : 'אין חיבור'); return false; })
+    .then(function(ok){ syncing = false; render(); if(ok && again) return sync(); });
+}
+
+function send(op){
+  op._qid = uid();
+  state.queue.push(op);
+  lsSet('queue', state.queue);
+  applyLocal(op);
+  render();
+  return sync();
+}
+
+// עדכון מיידי של הנתונים המקומיים, כדי שהמסך יגיב גם בלי קליטה
+function applyLocal(op){
+  if(op.action === 'add') state.fills.push(op.fill);
+  else if(op.action === 'update') state.fills = state.fills.map(function(f){ return f.id === op.fill.id ? Object.assign({}, f, op.fill) : f; });
+  else if(op.action === 'delete') state.fills = state.fills.filter(function(f){ return f.id !== op.id; });
+  else if(op.action === 'setPrice'){ if(op.price == null) delete state.prices[op.month]; else state.prices[op.month] = op.price; }
+}
+
+/* ================= החישוב ================= */
+function priceOf(f){
+  if(f.payment === 'דלקן') return state.prices[(f.date || '').slice(0,7)] || null;
+  return f.price || null;
+}
+
+/*
+ * מסדרים לפי מד הקילומטרים. בין כל שני תדלוקים מלאים:
+ *   ק"מ = מד בתדלוק המלא הנוכחי − מד בתדלוק המלא הקודם
+ *   ליטרים = כל מה שנכנס אחרי התדלוק המלא הקודם (כולל תדלוקים חלקיים באמצע)
+ * התוצאה נרשמת לתדלוק המלא הקודם, כי זה הדלק שנשרף בקטע הזה.
+ */
+function compute(){
+  var rows = state.fills.filter(function(f){ return f.odometer != null && f.liters != null; })
+    .slice().sort(function(a,b){ return a.odometer - b.odometer || String(a.date).localeCompare(String(b.date)); });
+  var byId = {};
+  state.fills.forEach(function(f){ f._seg = null; f._partOf = null; f._orphan = false; byId[f.id] = f; });
+  var base = null, acc = 0, partials = [];
+  rows.forEach(function(r){
+    if(!base){ if(r.full) base = r; else r._orphan = true; return; }
+    acc += r.liters;
+    if(!r.full){ partials.push(r); return; }
+    var km = r.odometer - base.odometer;
+    if(km > 0 && acc > 0){
+      var p = priceOf(base);
+      base._seg = { km:km, liters:acc, kml:km/acc, l100:acc/km*100, mixed:partials.length > 0,
+                    cost: p ? p*acc : null, costKm: p ? p*acc/km : null, endId:r.id, drive:r.drive || '' };
+      partials.forEach(function(x){ x._partOf = base.id; });
+    }
+    base = r; acc = 0; partials = [];
+  });
+  var segs = state.fills.filter(function(f){ return f._seg; });
+  var vals = segs.filter(function(f){ return f.status !== 'exclude'; }).map(function(f){ return f._seg.kml; }).sort(function(a,b){ return a-b; });
+  var med = vals.length ? (vals.length % 2 ? vals[(vals.length-1)/2] : (vals[vals.length/2-1] + vals[vals.length/2]) / 2) : null;
+  segs.forEach(function(f){
+    var s = f._seg;
+    s.outlier = vals.length >= 3 && Math.abs(s.kml/med - 1) > OUTLIER;
+    s.pending = s.outlier && f.status !== 'ok' && f.status !== 'exclude';
+    s.counted = f.status !== 'exclude' && !s.pending;
+  });
+  return { rows:rows, segs:segs, median:med, byId:byId };
+}
+
+/* ================= טופס ================= */
+var form = { company:'', pay:state.pay, drive:'' };
+
+function companies(){
+  var seen = {}, out = [];
+  DEFAULT_COMPANIES.concat(state.fills.map(function(f){ return f.company; })).forEach(function(c){ if(c && !seen[c]){ seen[c] = 1; out.push(c); } });
+  return out;
+}
+
+function renderChips(){
+  var list = companies().concat(['אחר']);
+  var cur = form.company;
+  var known = list.indexOf(cur) >= 0;
+  $('f-company').innerHTML = list.map(function(c){
+    var on = (c === cur) || (c === 'אחר' && cur && !known) || (c === 'אחר' && form._other);
+    return '<button type="button" data-v="'+esc(c)+'" class="'+(on ? 'on' : '')+'">'+esc(c)+'</button>';
+  }).join('');
+  var other = form._other || (cur && !known);
+  $('f-company-other').hidden = !other;
+  if(other && !known) $('f-company-other').value = cur;
+  var st = {};
+  state.fills.forEach(function(f){ if(f.station && (!cur || f.company === cur)) st[f.station] = 1; });
+  $('stations-list').innerHTML = Object.keys(st).map(function(s){ return '<option value="'+esc(s)+'">'; }).join('');
+}
+
+function setSeg(id, v){
+  Array.prototype.forEach.call($(id).children, function(b){ b.classList.toggle('on', b.dataset.v === v); });
+}
+
+function renderPay(){
+  setSeg('f-pay', form.pay);
+  var cash = form.pay !== 'דלקן';
+  $('f-price-wrap').hidden = !cash;
+  var info = '';
+  if(!cash){
+    var m = ($('f-date').value || today()).slice(0,7);
+    var p = state.prices[m];
+    info = p ? 'מחיר דלקן ל-' + monthName(m) + ': ₪' + fmt(p,2) + ' לליטר'
+             : '<span style="color:var(--warn)">עוד לא הוזן מחיר דלקן ל-' + monthName(m) + '.</span> <button type="button" class="linkbtn" id="f-goprice">להזנה</button> (אפשר גם אחר כך)';
+  }
+  $('f-dalkan-info').innerHTML = info;
+  var g = $('f-goprice'); if(g) g.onclick = function(){ $('p-month').value = m; show('set'); $('p-price').focus(); };
+}
+
+function monthName(m){
+  var names = ['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'];
+  var p = m.split('-'); return names[+p[1]-1] + ' ' + p[0];
+}
+
+function odoHint(){
+  var v = num($('f-odo').value), h = '';
+  var others = state.fills.filter(function(f){ return f.odometer != null && (!state.editing || f.id !== state.editing.id); });
+  var max = others.reduce(function(m,f){ return Math.max(m, f.odometer); }, 0);
+  if(max){
+    if(v == null) h = 'בתדלוק האחרון: ' + fmt(max,0) + ' ק"מ';
+    else if(v <= max && !state.editing) h = '<span style="color:var(--warn)">נמוך מהתדלוק האחרון (' + fmt(max,0) + '). לבדוק שאין טעות.</span>';
+    else if(v - max > 1500 && !state.editing) h = '<span style="color:var(--warn)">' + fmt(v-max,0) + ' ק"מ מאז התדלוק האחרון. אולי מישהו שכח לרשום תדלוק?</span>';
+    else if(!state.editing) h = fmt(v-max,0) + ' ק"מ מאז התדלוק האחרון';
+  }
+  $('f-odo-hint').innerHTML = h;
+}
+
+function resetForm(){
+  state.editing = null;
+  form.company = ''; form._other = false; form.pay = state.pay; form.drive = '';
+  ['f-station','f-liters','f-odo','f-price','f-note','f-company-other'].forEach(function(id){ $(id).value = ''; });
+  $('f-full').checked = true;
+  $('f-date').value = today();
+  $('f-driver').value = state.driver;
+  $('f-edit-note').hidden = true; $('f-cancel').hidden = true; $('f-delete').hidden = true;
+  $('f-submit').textContent = 'שמירה';
+  $('f-err').hidden = true;
+  setSeg('f-drive', '');
+  renderChips(); renderPay(); odoHint();
+  guessStation();
+}
+
+function editFill(id){
+  var f = state.fills.filter(function(x){ return x.id === id; })[0];
+  if(!f) return;
+  state.editing = f;
+  form.company = f.company || ''; form._other = false; form.pay = f.payment || 'דלקן'; form.drive = f.drive || '';
+  $('f-station').value = f.station || '';
+  $('f-liters').value = f.liters != null ? f.liters : '';
+  $('f-odo').value = f.odometer != null ? f.odometer : '';
+  $('f-price').value = f.price != null ? f.price : '';
+  $('f-note').value = f.note || '';
+  $('f-full').checked = !!f.full;
+  $('f-date').value = f.date || today();
+  $('f-driver').value = f.driver || '';
+  $('f-edit-note').hidden = false; $('f-cancel').hidden = false; $('f-delete').hidden = false;
+  $('f-submit').textContent = 'שמירת שינויים';
+  $('f-geo').hidden = true; $('f-err').hidden = true;
+  setSeg('f-drive', form.drive);
+  renderChips(); renderPay(); odoHint();
+  show('add');
+  window.scrollTo(0,0);
+}
+
+function readForm(){
+  var company = form._other || (form.company && companies().indexOf(form.company) < 0) ? $('f-company-other').value.trim() : form.company;
+  var f = {
+    driver: $('f-driver').value.trim(),
+    date: $('f-date').value || today(),
+    company: company,
+    station: $('f-station').value.trim(),
+    liters: num($('f-liters').value),
+    odometer: num($('f-odo').value),
+    full: $('f-full').checked,
+    payment: form.pay,
+    price: form.pay === 'דלקן' ? null : num($('f-price').value),
+    drive: form.drive,
+    note: $('f-note').value.trim()
+  };
+  var err = [];
+  if(!f.company) err.push('בחרו חברת דלק');
+  if(!f.liters || f.liters <= 0) err.push('הזינו ליטרים');
+  else if(f.liters > 150) err.push('יותר מ-150 ליטר? בדקו את המספר');
+  if(f.odometer == null || f.odometer <= 0) err.push('הזינו מד קילומטרים');
+  if(!f.driver) err.push('הזינו שם נהג');
+  if(f.payment !== 'דלקן' && !f.price) err.push('הזינו מחיר לליטר');
+  return { f:f, err:err };
+}
+
+/* ================= מיקום ================= */
+function dist(a, b, c, d){
+  var R = 6371000, toR = Math.PI/180;
+  var x = (d-b)*toR*Math.cos((a+c)/2*toR), y = (c-a)*toR;
+  return Math.sqrt(x*x + y*y) * R;
+}
+
+function guessStation(){
+  if(!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(function(pos){
+    state.geo = { lat:+pos.coords.latitude.toFixed(5), lng:+pos.coords.longitude.toFixed(5) };
+    if(state.editing) return;
+    var best = null, bd = Infinity;
+    state.fills.forEach(function(f){
+      if(f.lat == null || f.lng == null) return;
+      var dd = dist(state.geo.lat, state.geo.lng, f.lat, f.lng);
+      if(dd < bd){ bd = dd; best = f; }
+    });
+    var g = $('f-geo');
+    if(best && bd < NEAR_METERS && !$('f-station').value && !form.company){
+      form.company = best.company; $('f-station').value = best.station || '';
+      renderChips();
+      g.innerHTML = '📍 זוהתה תחנה שכבר תדלקתם בה: <b>' + esc(best.company) + (best.station ? ' · ' + esc(best.station) : '') + '</b>';
+    } else {
+      g.textContent = '📍 המיקום נשמר עם התדלוק';
+    }
+    g.hidden = false;
+  }, function(){}, { enableHighAccuracy:true, timeout:10000, maximumAge:60000 });
+}
+
+/* ================= רשימה ================= */
+function renderList(){
+  var c = compute();
+  var fills = state.fills.slice().sort(function(a,b){ return (b.odometer||0) - (a.odometer||0); });
+  var pending = c.segs.filter(function(f){ return f._seg.pending; });
+  $('list-flags').innerHTML = pending.length
+    ? '<div class="note warn">' + pending.length + ' תוצאות חריגות ממתינות לבדיקה. הן לא נכללות בהשוואה עד שתאשרו. לחצו על התדלוק כדי לבדוק.</div><div style="height:10px"></div>'
+    : '';
+  if(!fills.length){ $('list').innerHTML = '<div class="empty">עוד אין תדלוקים.<br>הראשון ייכנס מלשונית "תדלוק".</div>'; return; }
+  var queued = {};
+  state.queue.forEach(function(op){ if(op.fill) queued[op.fill.id] = 1; });
+  $('list').innerHTML = fills.map(function(f){
+    var s = f._seg, res = '', tags = '';
+    if(!f.full) tags += '<span class="tag warn">חלקי</span>';
+    if(queued[f.id]) tags += '<span class="tag">ממתין לשליחה</span>';
+    if(s){
+      res = '<span><b>' + fmt(s.kml,1) + '</b> ק"מ/ל\'</span><span><b>' + fmt(s.l100,1) + '</b> ל\'/100</span>'
+          + '<span>' + fmt(s.km,0) + ' ק"מ</span>'
+          + (s.costKm ? '<span>₪' + fmt(s.costKm,2) + ' לק"מ</span>' : '');
+      if(f.status === 'exclude') tags += '<span class="tag bad">לא נכלל</span>';
+      else if(s.pending) tags += '<span class="tag bad">חריג, לבדיקה</span>';
+      else if(s.outlier) tags += '<span class="tag">חריג, אושר</span>';
+      if(s.mixed) tags += '<span class="tag warn">כולל תדלוק חלקי</span>';
+    } else if(f._partOf){
+      res = '<span class="meta">נכלל בחישוב של התדלוק המלא שלפניו</span>';
+    } else if(f._orphan){
+      res = '<span class="meta">תדלוק חלקי לפני התדלוק המלא הראשון, לא נכנס לחישוב</span>';
+    } else if(f.full){
+      res = '<span class="meta">התוצאה תחושב בתדלוק המלא הבא</span>';
+    }
+    var p = priceOf(f);
+    var map = f.lat != null ? ' · <a href="https://maps.google.com/?q=' + f.lat + ',' + f.lng + '" target="_blank" rel="noopener" onclick="event.stopPropagation()">מפה</a>' : '';
+    return '<div class="card fill" data-id="' + esc(f.id) + '">'
+      + '<div class="top"><span class="who">' + esc(f.company) + (f.station ? ' · ' + esc(f.station) : '') + tags + '</span><span class="meta">' + fmtDate(f.date) + '</span></div>'
+      + '<div class="meta">' + esc(f.driver) + ' · ' + fmt(f.liters,2) + ' ל\' · ' + fmt(f.odometer,0) + ' ק"מ · ' + esc(f.payment) + (p ? ' ₪' + fmt(p,2) : '') + map + '</div>'
+      + (res ? '<div class="res">' + res + '</div>' : '')
+      + (f.note ? '<div class="meta">' + esc(f.note) + '</div>' : '')
+      + (s && s.outlier && f.status !== 'exclude' && f.status !== 'ok' ? '<div class="note warn">רחוק מהממוצע (' + fmt(c.median,1) + ' ק"מ/ל\'). אולי נשכח תדלוק, או שהמיכל לא מולא עד הסוף?'
+          + '<div class="row" style="margin-top:8px"><button class="btn ghost" style="margin:0;padding:8px;min-height:40px;font-size:15px" data-ok="' + esc(f.id) + '">התוצאה נכונה</button>'
+          + '<button class="btn danger" style="margin:0;padding:8px;min-height:40px;font-size:15px" data-ex="' + esc(f.id) + '">לא לכלול</button></div></div>' : '')
+      + (f.status === 'exclude' ? '<div style="margin-top:6px"><button class="linkbtn" data-un="' + esc(f.id) + '">להחזיר לחישוב</button></div>' : '')
+      + '</div>';
+  }).join('');
+}
+
+/* ================= סיכום / השוואה ================= */
+function group(segs, keyFn){
+  var g = {};
+  segs.forEach(function(f){
+    var k = keyFn(f);
+    var x = g[k] || (g[k] = { key:k, km:0, liters:0, n:0, costKm:0, costN:0, costLit:0, items:[] });
+    x.km += f._seg.km; x.liters += f._seg.liters; x.n++;
+    if(f._seg.cost != null){ x.costKm += f._seg.km; x.costLit += f._seg.cost; x.costN++; }
+    x.items.push(f);
+  });
+  return Object.keys(g).map(function(k){
+    var x = g[k]; x.kml = x.km / x.liters; x.l100 = x.liters / x.km * 100; x.cpk = x.costN ? x.costLit / x.costKm : null;
+    return x;
+  }).sort(function(a,b){ return b.kml - a.kml; });
+}
+
+function renderSum(){
+  var c = compute();
+  var counted = c.segs.filter(function(f){ return f._seg.counted; });
+  if(!counted.length){
+    $('sum').innerHTML = '<div class="empty">צריך לפחות שני תדלוקים מלאים כדי לחשב צריכה.<br>אחרי זה ההשוואה תופיע כאן.</div>';
+    return;
+  }
+  var tot = group(counted, function(){ return 'all'; })[0];
+  var totLiters = state.fills.reduce(function(s,f){ return s + (f.liters||0); }, 0);
+  var totCost = state.fills.reduce(function(s,f){ var p = priceOf(f); return s + (p ? p*(f.liters||0) : 0); }, 0);
+  var html = '<div class="stats">'
+    + stat(fmt(tot.kml,1), 'ק"מ לליטר בממוצע')
+    + stat(fmt(tot.l100,1), 'ליטר ל-100 ק"מ')
+    + stat(tot.cpk ? '₪' + fmt(tot.cpk,2) : '–', 'עלות לק"מ')
+    + stat(fmt(tot.km,0), 'ק"מ שנמדדו')
+    + '</div>';
+
+  // השוואה רק על מדידות נקיות: בלי תדלוק חלקי באמצע, שמערבב דלק מתחנות שונות
+  var clean = counted.filter(function(f){ return !f._seg.mixed; });
+  var byCo = group(clean, function(f){ return f.company || 'לא ידוע'; });
+  var maxK = byCo.reduce(function(m,x){ return Math.max(m, x.kml); }, 0);
+  var minK = byCo.reduce(function(m,x){ return Math.min(m, x.kml); }, Infinity);
+  html += '<h3>לפי חברת דלק</h3><div class="card"><table><thead><tr><th>חברה</th><th>ק"מ/ל\'</th><th>ל\'/100</th><th>₪/ק"מ</th><th>מדידות</th></tr></thead><tbody>';
+  byCo.forEach(function(x){
+    var w = maxK > minK ? 30 + 70 * (x.kml - minK) / (maxK - minK) : 100;
+    html += '<tr><td><b>' + esc(x.key) + '</b><div class="bar" style="width:' + w.toFixed(0) + '%"></div></td>'
+      + '<td class="n"><b>' + fmt(x.kml,1) + '</b></td><td class="n">' + fmt(x.l100,1) + '</td><td class="n">' + (x.cpk ? fmt(x.cpk,2) : '–') + '</td>'
+      + '<td class="n">' + x.n + (x.n < MIN_FOR_COMPARE ? ' <span class="tag warn">מעט</span>' : '') + '</td></tr>';
+    var bySt = group(x.items, function(f){ return f.station || 'ללא שם'; });
+    if(bySt.length > 1 || (bySt[0] && bySt[0].key !== 'ללא שם')){
+      bySt.forEach(function(s){
+        html += '<tr class="sub"><td>&nbsp;&nbsp;' + esc(s.key) + '</td><td class="n">' + fmt(s.kml,1) + '</td><td class="n">' + fmt(s.l100,1) + '</td><td class="n">' + (s.cpk ? fmt(s.cpk,2) : '–') + '</td><td class="n">' + s.n + '</td></tr>';
+      });
+    }
+  });
+  html += '</tbody></table>';
+  if(byCo.length >= 2){
+    var diff = (byCo[0].kml / byCo[byCo.length-1].kml - 1) * 100;
+    var enough = byCo.every(function(x){ return x.n >= MIN_FOR_COMPARE; });
+    html += '<div class="note ' + (enough ? 'ok' : 'warn') + '">' + esc(byCo[0].key) + ' מובילה ב-' + fmt(diff,0) + '% על ' + esc(byCo[byCo.length-1].key) + '. '
+      + (enough ? 'הפרש של פחות מ-5% יכול לנבוע בקלות מאופי הנסיעה ולא מהדלק.' : 'עדיין יש מעט מדידות, לכן זה לא מספיק כדי להסיק מסקנות. כדאי לפחות ' + MIN_FOR_COMPARE + ' מדידות לכל חברה.') + '</div>';
+  }
+  html += '</div>';
+
+  var withDrive = counted.filter(function(f){ return f._seg.drive; });
+  if(withDrive.length){
+    var byDr = group(withDrive, function(f){ return f._seg.drive; });
+    html += '<h3>לפי סוג נסיעה</h3><div class="card"><table><thead><tr><th>נסיעה</th><th>ק"מ/ל\'</th><th>ל\'/100</th><th>מדידות</th></tr></thead><tbody>'
+      + byDr.map(function(x){ return '<tr><td>' + esc(x.key) + '</td><td class="n"><b>' + fmt(x.kml,1) + '</b></td><td class="n">' + fmt(x.l100,1) + '</td><td class="n">' + x.n + '</td></tr>'; }).join('')
+      + '</tbody></table><div class="hint">כדי לראות כמה סוג הנסיעה משפיע, בהשוואה לחברת הדלק.</div></div>';
+  }
+
+  var byDrv = group(counted, function(f){ return f.driver || '–'; });
+  html += '<h3>סה"כ</h3><div class="card"><table><tbody>'
+    + '<tr><td>תדלוקים</td><td class="n">' + state.fills.length + '</td></tr>'
+    + '<tr><td>ליטרים</td><td class="n">' + fmt(totLiters,0) + '</td></tr>'
+    + '<tr><td>הוצאה משוערת</td><td class="n">₪' + fmt(totCost,0) + '</td></tr>'
+    + '<tr><td>מדידות שלא נכללו (חריגות / חלקיות)</td><td class="n">' + (c.segs.length - clean.length) + '</td></tr>'
+    + '</tbody></table>'
+    + '<div class="hint">ההוצאה מחושבת לפי מחיר לליטר. בדלקן, לפי המחיר החודשי שהוזן בהגדרות.</div></div>';
+  if(byDrv.length > 1){
+    html += '<h3>מי תדלק (לפי מי שתדלק בתחילת הקטע)</h3><div class="card"><table><tbody>'
+      + byDrv.map(function(x){ return '<tr><td>' + esc(x.key) + '</td><td class="n">' + x.n + ' מדידות</td><td class="n">' + fmt(x.kml,1) + ' ק"מ/ל\'</td></tr>'; }).join('')
+      + '</tbody></table></div>';
+  }
+  $('sum').innerHTML = html;
+}
+function stat(v,k){ return '<div class="stat"><div class="v">' + v + '</div><div class="k">' + k + '</div></div>'; }
+
+/* ================= הגדרות ================= */
+function renderSettings(){
+  $('c-driver').value = state.driver;
+  $('c-url').value = state.url;
+  if(!$('p-month').value) $('p-month').value = today().slice(0,7);
+  var ms = Object.keys(state.prices).sort().reverse();
+  $('p-list').innerHTML = ms.length ? ms.map(function(m){
+    return '<div class="price-row"><span>' + monthName(m) + '</span><span><b>₪' + fmt(state.prices[m],2) + '</b> <button class="linkbtn" data-pm="' + m + '">עריכה</button></span></div>';
+  }).join('') : '<div class="hint">עוד אין מחירים.</div>';
+}
+
+function renderDrivers(){
+  var d = {};
+  state.fills.forEach(function(f){ if(f.driver) d[f.driver] = 1; });
+  if(state.driver) d[state.driver] = 1;
+  $('drivers-list').innerHTML = Object.keys(d).map(function(x){ return '<option value="' + esc(x) + '">'; }).join('');
+}
+
+/* ================= ניווט ================= */
+var current = 'add';
+function show(v){
+  current = v;
+  ['setup','add','list','sum','set'].forEach(function(x){ $('v-' + x).classList.toggle('on', x === v); });
+  Array.prototype.forEach.call($('nav').children, function(b){ b.classList.toggle('on', b.dataset.v === v); });
+  $('nav').hidden = v === 'setup';
+  $('title').textContent = {setup:'יומן תדלוק', add: state.editing ? 'עריכת תדלוק' : 'תדלוק חדש', list:'היסטוריה', sum:'השוואת תחנות', set:'הגדרות'}[v];
+  render();
+}
+
+function render(){
+  renderDrivers();
+  if(current === 'add'){ renderChips(); renderPay(); odoHint(); }
+  if(current === 'list') renderList();
+  if(current === 'sum') renderSum();
+  if(current === 'set') renderSettings();
+}
+
+/* ================= אירועים ================= */
+$('nav').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.v === 'add' && state.editing) resetForm();
+  show(b.dataset.v);
+});
+
+$('f-company').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  if(b.dataset.v === 'אחר'){ form._other = true; form.company = ''; renderChips(); $('f-company-other').focus(); }
+  else { form._other = false; form.company = b.dataset.v; renderChips(); }
+});
+$('f-pay').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  form.pay = b.dataset.v; renderPay();
+  if(form.pay !== 'דלקן') $('f-price').focus();
+});
+$('f-drive').addEventListener('click', function(e){
+  var b = e.target.closest('button'); if(!b) return;
+  form.drive = form.drive === b.dataset.v ? '' : b.dataset.v; setSeg('f-drive', form.drive);
+});
+$('f-odo').addEventListener('input', odoHint);
+$('f-date').addEventListener('change', renderPay);
+
+$('f').addEventListener('submit', function(e){
+  e.preventDefault();
+  var r = readForm();
+  if(r.err.length){ $('f-err').innerHTML = r.err.map(esc).join('<br>'); $('f-err').hidden = false; return; }
+  $('f-err').hidden = true;
+  if(!state.driver && r.f.driver){ state.driver = r.f.driver; lsSet('driver', state.driver); }
+  state.pay = r.f.payment; lsSet('pay', state.pay);
+  if(state.editing){
+    r.f.id = state.editing.id;
+    send({action:'update', fill:r.f});
+    toast('השינויים נשמרו');
+    resetForm(); show('list');
+  } else {
+    r.f.id = uid();
+    r.f.status = '';
+    if(state.geo){ r.f.lat = state.geo.lat; r.f.lng = state.geo.lng; }
+    send({action:'add', fill:r.f});
+    var c = compute();
+    var prev = c.segs.filter(function(f){ return f._seg.endId === r.f.id; })[0];
+    toast(prev ? 'נשמר. התדלוק הקודם: ' + fmt(prev._seg.kml,1) + ' ק"מ לליטר' : 'נשמר');
+    resetForm(); show('list');
+  }
+});
+$('f-cancel').addEventListener('click', function(){ resetForm(); show('list'); });
+$('f-delete').addEventListener('click', function(){
+  if(!state.editing || !confirm('למחוק את התדלוק הזה?')) return;
+  send({action:'delete', id:state.editing.id});
+  toast('נמחק'); resetForm(); show('list');
+});
+
+$('list').addEventListener('click', function(e){
+  var t = e.target;
+  if(t.dataset.ok){ send({action:'update', fill:{id:t.dataset.ok, status:'ok'}}); return; }
+  if(t.dataset.ex){ send({action:'update', fill:{id:t.dataset.ex, status:'exclude'}}); return; }
+  if(t.dataset.un){ send({action:'update', fill:{id:t.dataset.un, status:''}}); return; }
+  if(t.closest('a')) return;
+  var card = t.closest('.fill'); if(card) editFill(card.dataset.id);
+});
+
+$('p-save').addEventListener('click', function(){
+  var m = $('p-month').value, p = num($('p-price').value);
+  if(!m || !p){ toast('בחרו חודש והזינו מחיר'); return; }
+  send({action:'setPrice', month:m, price:p});
+  $('p-price').value = '';
+  toast('מחיר ' + monthName(m) + ' נשמר');
+});
+$('p-list').addEventListener('click', function(e){
+  var m = e.target.dataset.pm; if(!m) return;
+  $('p-month').value = m; $('p-price').value = state.prices[m]; $('p-price').focus();
+});
+
+$('c-save').addEventListener('click', function(){
+  state.driver = $('c-driver').value.trim(); lsSet('driver', state.driver);
+  var u = $('c-url').value.trim();
+  if(u !== state.url){ state.url = u; lsSet('url', u); state.fills = []; sync(); }
+  toast('נשמר');
+});
+$('c-share').addEventListener('click', function(){
+  var link = location.origin + location.pathname + '#c=' + encodeURIComponent(state.url);
+  var text = 'יומן התדלוק שלנו. פותחים את הקישור ומוסיפים למסך הבית:';
+  if(navigator.share) navigator.share({title:'יומן תדלוק', text:text, url:link}).catch(function(){});
+  else if(navigator.clipboard) navigator.clipboard.writeText(link).then(function(){ toast('הקישור הועתק'); });
+  else prompt('העתיקו את הקישור:', link);
+});
+
+$('s-save').addEventListener('click', function(){
+  var u = $('s-url').value.trim(), d = $('s-driver').value.trim();
+  if(!/^https:\/\//.test(u)){ toast('צריך קישור שמתחיל ב-https://'); return; }
+  if(!d){ toast('הזינו את השם שלך'); return; }
+  state.url = u; state.driver = d; lsSet('url', u); lsSet('driver', d);
+  resetForm(); show('add'); sync();
+});
+
+window.addEventListener('online', sync);
+document.addEventListener('visibilitychange', function(){ if(!document.hidden) sync(); });
+
+/* ================= התחלה ================= */
+var m = location.hash.match(/[#&]c=([^&]+)/);
+if(m){
+  var u = decodeURIComponent(m[1]);
+  history.replaceState(null, '', location.pathname);
+  if(!state.url || state.url === u){ state.url = u; lsSet('url', u); }
+  $('s-url').value = u;
+}
+if(!state.url || !state.driver){
+  $('s-url').value = $('s-url').value || state.url;
+  $('s-driver').value = state.driver;
+  show('setup');
+} else {
+  resetForm(); show('add'); sync();
+}
+
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>

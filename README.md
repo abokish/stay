@@ -4,6 +4,7 @@
 - `index.html`: האתר השיווקי בעברית (stay.shushka.co.il)
 - `en/index.html`: האתר השיווקי באנגלית (stay.shushka.co.il/en/)
 - `guide/index.html`: מדריך האורחים, נשלח רק למי שהזמין (stay.shushka.co.il/guide/#house או #studio)
+- `fuel/`: יומן תדלוק לרכב (לא קשור לאתר האורחים, רק מתארח כאן בחינם). הוראות: `fuel/README.md`
 - `assets/`: עיצוב (`site.css`), תמונות (`images/`)
 - `CNAME`: אומר לגיטהאב שהכתובת היא stay.shushka.co.il
 
