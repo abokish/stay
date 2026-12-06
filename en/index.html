@@ -26,7 +26,7 @@
 </script>
 </head>
 <body>
-<script>(function(){var b=document.body;function set(){var u=location.hash.slice(1);if(u==="house"||u==="studio"){b.setAttribute("data-unit",u);lang(u);}}function lang(u){var l=document.querySelector("a[hreflang]");if(l)l.hash=u;else document.addEventListener("DOMContentLoaded",function(){lang(u)});}set();addEventListener("hashchange",set);})();</script>
+<script>(function(){var b=document.body;function set(){var u=location.hash.slice(1);if(u==="studio36")u="studio";if(u==="house"||u==="studio"){b.setAttribute("data-unit",u);lang(u);}}function lang(u){var l=document.querySelector("a[hreflang]");if(l)l.hash=u==="studio"?"studio36":u;else document.addEventListener("DOMContentLoaded",function(){lang(u)});}set();addEventListener("hashchange",set);document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a||!b.hasAttribute("data-unit"))return;var t=document.getElementById(a.getAttribute("href").slice(1));if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth"});}});})();</script>
 
 <header class="bar">
   <div class="wrap">
