@@ -1,4 +1,4 @@
-/* Layout: the page is one day in Tzukim. Each band is a time of day
+/* Layout: the page is one day in Tsuqim. Each band is a time of day
    (dawn → noon → afternoon → sunset → dusk → night), separated by ridge
    silhouettes; the house's arches frame every photo. Deliberately a single
    look — the colours are the sky's, not a light/dark theme. */
@@ -184,3 +184,4 @@ footer .sig{font-family:var(--hand);font-size:2.6rem;color:var(--glow);line-heig
 /* one-unit links (#house / #studio): hide the other unit, swap shared copy */
 body[data-unit="house"] [data-unit="studio"],body[data-unit="studio"] [data-unit="house"],body[data-unit] [data-unit="all"],body:not([data-unit="house"]) [data-only="house"],body:not([data-unit="studio"]) [data-only="studio"]{display:none!important}
 body[data-unit] .units{grid-template-columns:minmax(0,52rem);justify-content:center}
+h1 .w{white-space:nowrap}
