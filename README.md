@@ -1,23 +1,24 @@
 # בית ההמפ בצוקים: אתר האורחים
 
 ## מה יש בתיקייה
-- `index.html`: האתר השיווקי בעברית (stay.shushka.co.il)
-- `en/index.html`: האתר השיווקי באנגלית (stay.shushka.co.il/en/)
-- `guide/index.html`: מדריך האורחים, נשלח רק למי שהזמין (stay.shushka.co.il/guide/#house או #studio)
-- `assets/`: עיצוב (`site.css`), תמונות (`images/`)
-- `CNAME`: אומר לגיטהאב שהכתובת היא stay.shushka.co.il
+- `index.html`: האתר השיווקי בעברית (tsuqim.bokish-tech.com)
+  - רק הבית הגדול: `#house` · רק הסטודיו: `#studio36`
+- `en/index.html`: האתר השיווקי באנגלית (tsuqim.bokish-tech.com/en/, גם עם `#house` / `#studio36`)
+- `guide/index.html`: מדריך האורחים, נשלח רק למי שהזמין (tsuqim.bokish-tech.com/guide/#house או #studio)
+- `assets/`: עיצוב (`site.css`, `tour.css`), סקריפטים, תמונות (`images/`)
 
 ## לפני שמעלים: למלא את הסימונים הצהובים
 חפשו `class="todo"`. שם יש לכם דברים שרק אתם יודעים: Wi-Fi, איפה המפתח, חנייה, ממ"ד, מרפאה קרובה, פחי זבל, מטף, קישור לסרטון הטאבון.
 
 > האתר ציבורי (כל מי שיש לו את הקישור יכול לראות). הוספנו `noindex` כדי שגוגל לא יאנדקס אותו, אבל **לא לשים קודים של דלת/כספת**. את אלה שולחים בהודעה האישית ביום ההגעה.
 
-## אחסון: GitHub Pages + stay.shushka.co.il
+## אחסון: GitHub Pages + tsuqim.bokish-tech.com
 1. ב־GitHub: Settings → Pages → Source: `Deploy from a branch`, ענף `main`, תיקייה `/ (root)`.
-2. אצל מי שמנהל את ה־DNS של shushka.co.il מוסיפים רשומה:
-   `CNAME` · שם: `stay` · ערך: `abokish.github.io`
-3. חוזרים ל־Settings → Pages, מחכים שהדומיין יאומת, ומסמנים `Enforce HTTPS`.
-החנות ב־shushka.co.il לא מושפעת מזה בכלל.
+2. ב־Cloudflare, בדומיין bokish-tech.com → DNS → Records → Add record:
+   `CNAME` · שם: `tsuqim` · ערך: `abokish.github.io` · Proxy status: **DNS only** (ענן אפור).
+3. חוזרים ל־Settings → Pages → Custom domain: `tsuqim.bokish-tech.com` → Save. מחכים שהדומיין יאומת, ומסמנים `Enforce HTTPS`.
+   (גיטהאב יוסיף בעצמו קובץ `CNAME` לריפו. לא להוסיף אותו ידנית לפני שה־DNS מוגדר, אחרת האתר יפסיק לעבוד עד שהרשומה תעבוד.)
+4. הכתובות הישנות ב־abokish.github.io/stay יפנו אוטומטית לכתובת החדשה.
 
 ## אחסון חלופי
 
