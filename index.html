@@ -26,6 +26,7 @@
 </script>
 </head>
 <body>
+<script>(function(){var b=document.body;function set(){var u=location.hash.slice(1);if(u==="house"||u==="studio"){b.setAttribute("data-unit",u);lang(u);}}function lang(u){var l=document.querySelector("a[hreflang]");if(l)l.hash=u;else document.addEventListener("DOMContentLoaded",function(){lang(u)});}set();addEventListener("hashchange",set);})();</script>
 
 <header class="bar">
   <div class="wrap">
@@ -48,11 +49,11 @@
       <p class="hand">בואו לנוח אצלנו</p>
       <div class="chips"><span>Superhost</span><span>בריכה בחצר</span><span>משפחות ברוכות הבאות</span></div>
       <div class="btnrow">
-        <a class="btn solid" href="#units">בחרו יחידה</a>
+        <a class="btn solid" href="#units"><span data-unit="all">בחרו יחידה</span><span data-only="house">על הבית</span><span data-only="studio">על הסטודיו</span></a>
         <a class="btn" href="https://wa.me/972546995623?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%A0%D7%95%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%91%D7%99%D7%AA%20%D7%94%D7%94%D7%9E%D7%A4%20%D7%91%D7%A6%D7%95%D7%A7%D7%99%D7%9D" target="_blank" rel="noopener">שאלות? וואטסאפ</a>
       </div>
     </div>
-    <div class="arch"><img src="assets/images/house-front.jpg" alt="חזית בית ההמפ: קירות טיח בהירים, קשת כניסה ועצים צעירים" width="1400" height="1050"></div>
+    <div class="arch"><img data-unit="house" src="assets/images/house-front.jpg" alt="חזית בית ההמפ: קירות טיח בהירים, קשת כניסה ועצים צעירים" width="1400" height="1050"><img data-only="studio" src="assets/images/studio-sunset.jpg" alt="השקיעה מהמרפסת של סטודיו 36, מעל הרי הערבה" width="1600" height="1224"></div>
   </div>
   <div class="ridges" aria-hidden="true">
     <svg class="r1" viewBox="0 0 1200 200" preserveAspectRatio="none"><path style="fill:#C9785E" d="M0 200 L0 90 L110 60 L200 82 L300 30 L390 70 L480 48 L590 84 L700 40 L800 72 L900 52 L1010 86 L1100 44 L1200 70 L1200 200Z"/></svg>
@@ -70,11 +71,15 @@
   <div class="wrap sec">
     <div class="sec-head">
       <p class="clock"><b>12:00</b> צהריים</p>
-      <h2 class="reveal">כל הבית, או רק הגג</h2>
-      <p>כשאנחנו נוסעים, הבית כולו שלכם. בשאר השנה מחכה לכם סטודיו 36, הקומה העליונה מעל הבית שלנו.</p>
+      <h2 class="reveal" data-unit="all">כל הבית, או רק הגג</h2>
+      <p data-unit="all">כשאנחנו נוסעים, הבית כולו שלכם. בשאר השנה מחכה לכם סטודיו 36, הקומה העליונה מעל הבית שלנו.</p>
+      <h2 class="reveal" data-only="house">הבית כולו, רק שלכם</h2>
+      <p data-only="house">כשאנחנו נוסעים, הבית שבנינו בידיים שלנו כולו שלכם: ארבעה חדרי שינה, בריכה פרטית, טאבון וחצר גדולה.</p>
+      <h2 class="reveal" data-only="studio">רק הגג</h2>
+      <p data-only="studio">סטודיו 36 הוא הקומה העליונה מעל הבית שלנו: כניסה פרטית, מרפסת זריחה ומרפסת שקיעה, ונוף פתוח למדבר.</p>
     </div>
     <div class="units">
-      <article class="unit">
+      <article class="unit" data-unit="house">
         <div class="arch"><img src="assets/images/house-1.jpg" alt="המרפסת של חדר ההורים: דק בצל פרגולה, ערסל וכיסאות נוח" loading="lazy" width="1400" height="1050"></div>
         <div class="info">
           <h3>הבית הגדול</h3>
@@ -94,7 +99,7 @@
           </div>
         </div>
       </article>
-      <article class="unit">
+      <article class="unit" data-unit="studio">
         <div class="arch"><img src="assets/images/studio-1.jpg" alt="מרפסת השקיעה של סטודיו 36: ספה, כיסאות תכלת ושמיים כתומים מעל ההרים" loading="lazy" width="900" height="1600"></div>
         <div class="info">
           <h3>סטודיו 36</h3>
@@ -120,7 +125,7 @@
 </div>
 
 <div class="band afternoon">
-<section class="tour" aria-label="סיור בבית הגדול">
+<section class="tour" data-unit="house" aria-label="סיור בבית הגדול">
   <div class="tour-stage">
     <div class="tour-slide"><img class="blur" src="assets/images/house-path.jpg" alt="" loading="lazy"><img class="pic" src="assets/images/house-path.jpg" alt="סיור בבית הגדול" loading="eager"></div>
     <div class="tour-slide"><img class="blur" src="assets/images/house-living.jpg" alt="" loading="lazy"><img class="pic" src="assets/images/house-living.jpg" alt="הסלון" loading="lazy"></div>
@@ -145,7 +150,7 @@
     <div class="tour-step"><div class="tour-card"><p class="n">8 / 8</p><h3>הבריכה</h3><p>עומק 1.22 מ׳, פתוחה בעונה החמה.</p></div></div>
   </div>
 </section>
-<section class="tour" aria-label="סיור בסטודיו 36">
+<section class="tour" data-unit="studio" aria-label="סיור בסטודיו 36">
   <div class="tour-stage">
     <div class="tour-slide"><img class="blur" src="assets/images/studio-entrance.jpg" alt="" loading="lazy"><img class="pic" src="assets/images/studio-entrance.jpg" alt="סיור בסטודיו 36" loading="eager"></div>
     <div class="tour-slide"><img class="blur" src="assets/images/studio-inside.jpg" alt="" loading="lazy"><img class="pic" src="assets/images/studio-inside.jpg" alt="החלל" loading="lazy"></div>
@@ -203,12 +208,12 @@
       <h2 class="reveal">מה אורחים כותבים</h2>
     </div>
     <div class="reviews">
-      <blockquote><p>הגענו לחגוג יומולדת. הבית מרווח ומלא פינות ישיבה בגינה, סביב הבית. ניכרת החשיבה בפרטים הקטנים. […] וזמינות מצויינת לכל בקשה שהייתה. אפילו מצאו לי פנסיון משפחתי לכלבים.</p><cite>אפרת · הבית הגדול · נובמבר 2026</cite></blockquote>
-      <blockquote><p>יחידה נעימה ומרווחת בקומה השנייה של בית שממוקם בסמוך לוואדי של צוקים. היה לנו נוח מאוד, נהנינו מהשקט ומהנוף המרהיב משתי המרפסות. הילה ווידאה מספר פעמים שיש לנו כל מה שצריך וגרמה לנו להרגיש מיד בבית. מומלץ מאוד!</p><cite>דלית · סטודיו 36 · אפריל 2026</cite></blockquote>
-      <blockquote><p>היחידה מתוקה, מדברית, פשוטה ויפה - ויחד עם זה יש בה הכל. […] מי שמחפש את המדבר, הפשטות והשקט - יכול פשוט לבוא לפה.</p><cite>שירה · סטודיו 36 · יוני 2026</cite></blockquote>
-      <blockquote><p>הבית מקסים ומאובזר, ונתן לנו בדיוק מה שחיפשנו: 4 חדרי שינה נוחים, מטבח מעולה, בריכה נעימה ושולחן פינג-פונג.</p><cite>דפנה · הבית הגדול · אוקטובר 2025</cite></blockquote>
-      <blockquote><p>נהנתי כל כך להתארח ביחידה של אסף והילה, לא רציתי לעזוב. המיקום שלה נפלא, סמוך לוואדי וגם למרכז היישוב. […] מרפסות נהדרות לזריחה ולשקיעה, ו־360 מעלות של נוף מדברי.</p><cite>נטלי · סטודיו 36 · מרץ 2026</cite></blockquote>
-      <blockquote><p>היינו 8 מבוגרים, ילדה ותינוקת, ושכרנו גם יחידת דיור למעלה לנו ההורים. הבית נוח ונעים, הסלון ופינת האוכל איפשרו זמן איכות משפחתי נהדר.</p><cite>דן · הבית הגדול · יולי 2026</cite></blockquote>
+      <blockquote data-unit="house"><p>הגענו לחגוג יומולדת. הבית מרווח ומלא פינות ישיבה בגינה, סביב הבית. ניכרת החשיבה בפרטים הקטנים. […] וזמינות מצויינת לכל בקשה שהייתה. אפילו מצאו לי פנסיון משפחתי לכלבים.</p><cite>אפרת · הבית הגדול · נובמבר 2026</cite></blockquote>
+      <blockquote data-unit="studio"><p>יחידה נעימה ומרווחת בקומה השנייה של בית שממוקם בסמוך לוואדי של צוקים. היה לנו נוח מאוד, נהנינו מהשקט ומהנוף המרהיב משתי המרפסות. הילה ווידאה מספר פעמים שיש לנו כל מה שצריך וגרמה לנו להרגיש מיד בבית. מומלץ מאוד!</p><cite>דלית · סטודיו 36 · אפריל 2026</cite></blockquote>
+      <blockquote data-unit="studio"><p>היחידה מתוקה, מדברית, פשוטה ויפה - ויחד עם זה יש בה הכל. […] מי שמחפש את המדבר, הפשטות והשקט - יכול פשוט לבוא לפה.</p><cite>שירה · סטודיו 36 · יוני 2026</cite></blockquote>
+      <blockquote data-unit="house"><p>הבית מקסים ומאובזר, ונתן לנו בדיוק מה שחיפשנו: 4 חדרי שינה נוחים, מטבח מעולה, בריכה נעימה ושולחן פינג-פונג.</p><cite>דפנה · הבית הגדול · אוקטובר 2025</cite></blockquote>
+      <blockquote data-unit="studio"><p>נהנתי כל כך להתארח ביחידה של אסף והילה, לא רציתי לעזוב. המיקום שלה נפלא, סמוך לוואדי וגם למרכז היישוב. […] מרפסות נהדרות לזריחה ולשקיעה, ו־360 מעלות של נוף מדברי.</p><cite>נטלי · סטודיו 36 · מרץ 2026</cite></blockquote>
+      <blockquote data-unit="house"><p>היינו 8 מבוגרים, ילדה ותינוקת, ושכרנו גם יחידת דיור למעלה לנו ההורים. הבית נוח ונעים, הסלון ופינת האוכל איפשרו זמן איכות משפחתי נהדר.</p><cite>דן · הבית הגדול · יולי 2026</cite></blockquote>
     </div>
   </div>
   <svg class="ridge" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path style="fill:var(--night)" d="M0 100 L0 44 L120 60 L240 36 L360 64 L470 50 L590 72 L700 40 L820 58 L930 30 L1050 62 L1200 48 L1200 100Z"/></svg>
@@ -233,12 +238,12 @@
     <div class="sec-head"><h2 class="reveal">לפני שמזמינים</h2></div>
     <div class="faq">
       <details><summary>איך מגיעים?</summary><p>צוקים נמצא בערבה התיכונה, כשעה וחצי מבאר שבע, שעתיים וחצי מירושלים, כשלוש שעות מתל אביב ושעה וקצת מאילת. יש חנייה חינם ליד הבית, והוראות מדויקות נשלח לפני ההגעה.</p></details>
-      <details><summary>זה מתאים לילדים?</summary><p>מאוד. יש משחקי קופסה, משחקים לגיל הרך, בריכה (בהשגחה) ועריסה לפי בקשה. בסטודיו שימו לב ל־26 המדרגות.</p></details>
+      <details><summary>זה מתאים לילדים?</summary><p>מאוד. יש משחקי קופסה, משחקים לגיל הרך, בריכה (בהשגחה) ועריסה לפי בקשה.<span data-unit="studio"> בסטודיו שימו לב ל־26 המדרגות.</span></p></details>
       <details><summary>אפשר להגיע עם כלב?</summary><p>לא, מצטערים. אצלנו לא מארחים כלבים, גם כי יש בבית חתולים.</p></details>
-      <details><summary>יש מיזוג?</summary><p>בסטודיו יש מזגן חזק. בבית הגדול יש מצנן מדברי שמקרר בנעימות בלי לייבש, ומזגן מרכזי בסלון לימים הלחים הנדירים.</p></details>
-      <details><summary>אפשר לעבוד מכאן?</summary><p>כן. יש Wi-Fi ופינת עבודה בבית הגדול.</p></details>
+      <details><summary>יש מיזוג?</summary><p><span data-unit="studio">בסטודיו יש מזגן חזק. </span><span data-unit="house">בבית הגדול יש מצנן מדברי שמקרר בנעימות בלי לייבש, ומזגן מרכזי בסלון לימים הלחים הנדירים.</span></p></details>
+      <details><summary>אפשר לעבוד מכאן?</summary><p>כן. יש Wi-Fi<span data-unit="house"> ופינת עבודה בבית הגדול</span>.</p></details>
       <details><summary>אפשר לעשות אצלכם אירוע?</summary><p>צוקים הוא ישוב שקט, אז אנחנו לא מארחים מסיבות. משפחות וחברים שבאים לנוח מוזמנים בשמחה.</p></details>
-      <details><summary>מה עם המטבח?</summary><p>אנחנו לא מבשלים בשר בבית. אם אתם כן, נבקש להשתמש בכלי הזכוכית או בחד־פעמי. בבית הגדול אין מיקרוגל; בסטודיו יש.</p></details>
+      <details><summary>מה עם המטבח?</summary><p>אנחנו לא מבשלים בשר בבית. אם אתם כן, נבקש להשתמש בכלי הזכוכית או בחד־פעמי. <span data-only="house">בבית הגדול אין מיקרוגל.</span><span data-unit="all"> בבית הגדול אין מיקרוגל; בסטודיו יש.</span><span data-only="studio"> בסטודיו יש מיקרוגל.</span></p></details>
       <details><summary>איך מזמינים?</summary><p>דרך איירבנב: שם תמצאו את המחיר המעודכן, את התאריכים הפנויים ואת מדיניות הביטולים של כל יחידה. יש שאלה לפני שמזמינים? כתבו לנו בוואטסאפ ונשמח לעזור.</p></details>
     </div>
   </div>
@@ -248,8 +253,8 @@
         <h2 class="reveal">בואו לצוקים</h2>
         <p>ההזמנה דרך איירבנב, ושם גם המחיר והתאריכים הפנויים. לפני כן אפשר לשאול אותנו כל דבר בוואטסאפ.</p>
         <div class="btnrow">
-          <a class="btn solid" href="https://www.airbnb.com/h/studio36zuqim" target="_blank" rel="noopener">סטודיו 36 באיירבנב</a>
-          <a class="btn solid" href="https://www.airbnb.com/h/zuqimhemphouse" target="_blank" rel="noopener">הבית הגדול באיירבנב</a>
+          <a class="btn solid" data-unit="studio" href="https://www.airbnb.com/h/studio36zuqim" target="_blank" rel="noopener">סטודיו 36 באיירבנב</a>
+          <a class="btn solid" data-unit="house" href="https://www.airbnb.com/h/zuqimhemphouse" target="_blank" rel="noopener">הבית הגדול באיירבנב</a>
           <a class="btn" href="https://wa.me/972546995623?text=%D7%94%D7%99%D7%99%2C%20%D7%A8%D7%A6%D7%99%D7%A0%D7%95%20%D7%9C%D7%A9%D7%90%D7%95%D7%9C%20%D7%A2%D7%9C%20%D7%AA%D7%90%D7%A8%D7%99%D7%9B%D7%99%D7%9D%20%D7%91%D7%91%D7%99%D7%AA%20%D7%94%D7%94%D7%9E%D7%A4%20%D7%91%D7%A6%D7%95%D7%A7%D7%99%D7%9D" target="_blank" rel="noopener">שאלה להילה בוואטסאפ</a>
         </div>
       </div>

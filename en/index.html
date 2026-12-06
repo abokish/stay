@@ -26,6 +26,7 @@
 </script>
 </head>
 <body>
+<script>(function(){var b=document.body;function set(){var u=location.hash.slice(1);if(u==="house"||u==="studio"){b.setAttribute("data-unit",u);lang(u);}}function lang(u){var l=document.querySelector("a[hreflang]");if(l)l.hash=u;else document.addEventListener("DOMContentLoaded",function(){lang(u)});}set();addEventListener("hashchange",set);})();</script>
 
 <header class="bar">
   <div class="wrap">
@@ -48,11 +49,11 @@
       <p class="hand">Come rest with us</p>
       <div class="chips"><span>Superhost</span><span>Pool in the yard</span><span>Families welcome</span></div>
       <div class="btnrow">
-        <a class="btn solid" href="#units">Choose your stay</a>
+        <a class="btn solid" href="#units"><span data-unit="all">Choose your stay</span><span data-only="house">About the house</span><span data-only="studio">About the studio</span></a>
         <a class="btn" href="https://wa.me/972546995623?text=Hi%2C%20we%27d%20like%20to%20ask%20about%20dates%20at%20the%20Tzukim%20Hemp%20House" target="_blank" rel="noopener">Questions? WhatsApp</a>
       </div>
     </div>
-    <div class="arch"><img src="../assets/images/house-front.jpg" alt="The hemp house: pale plaster walls, an arched entrance and young trees" width="1400" height="1050"></div>
+    <div class="arch"><img data-unit="house" src="../assets/images/house-front.jpg" alt="The hemp house: pale plaster walls, an arched entrance and young trees" width="1400" height="1050"><img data-only="studio" src="../assets/images/studio-sunset.jpg" alt="Sunset from the Studio 36 balcony over the Arava hills" width="1600" height="1224"></div>
   </div>
   <div class="ridges" aria-hidden="true">
     <svg class="r1" viewBox="0 0 1200 200" preserveAspectRatio="none"><path style="fill:#C9785E" d="M0 200 L0 90 L110 60 L200 82 L300 30 L390 70 L480 48 L590 84 L700 40 L800 72 L900 52 L1010 86 L1100 44 L1200 70 L1200 200Z"/></svg>
@@ -70,11 +71,15 @@
   <div class="wrap sec">
     <div class="sec-head">
       <p class="clock"><b>12:00</b> Noon</p>
-      <h2 class="reveal">The whole house, or just the roof</h2>
-      <p>When we travel, the whole house is yours. The rest of the year, Studio 36 waits for you on the top floor, above our home.</p>
+      <h2 class="reveal" data-unit="all">The whole house, or just the roof</h2>
+      <p data-unit="all">When we travel, the whole house is yours. The rest of the year, Studio 36 waits for you on the top floor, above our home.</p>
+      <h2 class="reveal" data-only="house">The whole house, all yours</h2>
+      <p data-only="house">When we travel, the house we built with our own hands is all yours: four bedrooms, a private pool, a taboon oven and a big yard.</p>
+      <h2 class="reveal" data-only="studio">Just the rooftop</h2>
+      <p data-only="studio">Studio 36 is the top floor above our home: a private entrance, a sunrise balcony and a sunset balcony, and open desert views.</p>
     </div>
     <div class="units">
-      <article class="unit">
+      <article class="unit" data-unit="house">
         <div class="arch"><img src="../assets/images/house-1.jpg" alt="The main bedroom balcony: a deck under a pergola, a hammock and lounge chairs" loading="lazy" width="1400" height="1050"></div>
         <div class="info">
           <h3>The Big House</h3>
@@ -94,7 +99,7 @@
           </div>
         </div>
       </article>
-      <article class="unit">
+      <article class="unit" data-unit="studio">
         <div class="arch"><img src="../assets/images/studio-1.jpg" alt="Studio 36 sunset balcony: a sofa, pale blue chairs and an orange sky over the mountains" loading="lazy" width="900" height="1600"></div>
         <div class="info">
           <h3>Studio 36</h3>
@@ -120,7 +125,7 @@
 </div>
 
 <div class="band afternoon">
-<section class="tour" aria-label="Tour of the big house">
+<section class="tour" data-unit="house" aria-label="Tour of the big house">
   <div class="tour-stage">
     <div class="tour-slide"><img class="blur" src="../assets/images/house-path.jpg" alt="" loading="lazy"><img class="pic" src="../assets/images/house-path.jpg" alt="A tour of the big house" loading="eager"></div>
     <div class="tour-slide"><img class="blur" src="../assets/images/house-living.jpg" alt="" loading="lazy"><img class="pic" src="../assets/images/house-living.jpg" alt="The living room" loading="lazy"></div>
@@ -145,7 +150,7 @@
     <div class="tour-step"><div class="tour-card"><p class="n">8 / 8</p><h3>The pool</h3><p>1.22 m deep, open in the warm season.</p></div></div>
   </div>
 </section>
-<section class="tour" aria-label="Tour of Studio 36">
+<section class="tour" data-unit="studio" aria-label="Tour of Studio 36">
   <div class="tour-stage">
     <div class="tour-slide"><img class="blur" src="../assets/images/studio-entrance.jpg" alt="" loading="lazy"><img class="pic" src="../assets/images/studio-entrance.jpg" alt="A tour of Studio 36" loading="eager"></div>
     <div class="tour-slide"><img class="blur" src="../assets/images/studio-inside.jpg" alt="" loading="lazy"><img class="pic" src="../assets/images/studio-inside.jpg" alt="The room" loading="lazy"></div>
@@ -203,12 +208,12 @@
       <h2 class="reveal">What guests write</h2>
     </div>
     <div class="reviews">
-      <blockquote><p>We came to celebrate a birthday. The house is spacious and full of seating areas in the garden and around the house. The attention to the small details is evident. […] And excellent availability for every request we had. They even found me a family boarding kennel for dogs.</p><cite>Efrat · The Big House · November 2026</cite></blockquote>
-      <blockquote><p>A pleasant, spacious unit on the second floor of a house right by the Tzukim wadi. We were very comfortable and enjoyed the quiet and the stunning view from both balconies. Hilla checked several times that we had everything we needed and made us feel at home right away. Highly recommended!</p><cite>Dalit · Studio 36 · April 2026</cite></blockquote>
-      <blockquote><p>The unit is sweet, desert-like, simple, and beautiful, and at the same time it has everything. Anyone looking for the desert, simplicity, and quiet can just come here.</p><cite>Shira · Studio 36 · June 2026</cite></blockquote>
-      <blockquote><p>The house is charming and well-equipped, and gave us exactly what we were looking for: 4 comfortable bedrooms, an excellent kitchen, a pleasant pool and a ping-pong table.</p><cite>Dafna · The Big House · October 2025</cite></blockquote>
-      <blockquote><p>I enjoyed staying so much, I didn't want to leave. Close to the wadi and to the center of the community, great balconies for sunrise and sunset, and 360-degree desert views.</p><cite>Natalie · Studio 36 · March 2026</cite></blockquote>
-      <blockquote><p>There were 8 adults, a girl, and a baby, and we also rented the guest unit upstairs for us parents. The living room and dining area allowed for great family bonding time.</p><cite>Dan · The Big House · July 2026</cite></blockquote>
+      <blockquote data-unit="house"><p>We came to celebrate a birthday. The house is spacious and full of seating areas in the garden and around the house. The attention to the small details is evident. […] And excellent availability for every request we had. They even found me a family boarding kennel for dogs.</p><cite>Efrat · The Big House · November 2026</cite></blockquote>
+      <blockquote data-unit="studio"><p>A pleasant, spacious unit on the second floor of a house right by the Tzukim wadi. We were very comfortable and enjoyed the quiet and the stunning view from both balconies. Hilla checked several times that we had everything we needed and made us feel at home right away. Highly recommended!</p><cite>Dalit · Studio 36 · April 2026</cite></blockquote>
+      <blockquote data-unit="studio"><p>The unit is sweet, desert-like, simple, and beautiful, and at the same time it has everything. Anyone looking for the desert, simplicity, and quiet can just come here.</p><cite>Shira · Studio 36 · June 2026</cite></blockquote>
+      <blockquote data-unit="house"><p>The house is charming and well-equipped, and gave us exactly what we were looking for: 4 comfortable bedrooms, an excellent kitchen, a pleasant pool and a ping-pong table.</p><cite>Dafna · The Big House · October 2025</cite></blockquote>
+      <blockquote data-unit="studio"><p>I enjoyed staying so much, I didn't want to leave. Close to the wadi and to the center of the community, great balconies for sunrise and sunset, and 360-degree desert views.</p><cite>Natalie · Studio 36 · March 2026</cite></blockquote>
+      <blockquote data-unit="house"><p>There were 8 adults, a girl, and a baby, and we also rented the guest unit upstairs for us parents. The living room and dining area allowed for great family bonding time.</p><cite>Dan · The Big House · July 2026</cite></blockquote>
     </div>
   </div>
   <svg class="ridge" viewBox="0 0 1200 100" preserveAspectRatio="none" aria-hidden="true"><path style="fill:var(--night)" d="M0 100 L0 44 L120 60 L240 36 L360 64 L470 50 L590 72 L700 40 L820 58 L930 30 L1050 62 L1200 48 L1200 100Z"/></svg>
@@ -233,12 +238,12 @@
     <div class="sec-head"><h2 class="reveal">Before you book</h2></div>
     <div class="faq">
       <details><summary>Where is it?</summary><p>Tzukim is in the Central Arava, about 1.5 hours from Be'er Sheva, 2.5 hours from Jerusalem, 3 hours from Tel Aviv and a little over an hour from Eilat. Free parking by the house; we'll send exact directions before you arrive.</p></details>
-      <details><summary>Is it good for kids?</summary><p>Very. Board games, toys for little ones, a pool (with supervision) and a crib on request. In the studio, keep the 26 steps in mind.</p></details>
+      <details><summary>Is it good for kids?</summary><p>Very. Board games, toys for little ones, a pool (with supervision) and a crib on request.<span data-unit="studio"> In the studio, keep the 26 steps in mind.</span></p></details>
       <details><summary>Can we bring a dog?</summary><p>Sorry, no. We don't host dogs, partly because cats live at the house.</p></details>
-      <details><summary>Is there air conditioning?</summary><p>The studio has a strong air conditioner. The big house uses a desert cooler, which cools gently without drying the air, plus central AC in the living room for the rare humid days.</p></details>
-      <details><summary>Can I work from there?</summary><p>Yes. There's Wi-Fi and a workspace in the big house.</p></details>
+      <details><summary>Is there air conditioning?</summary><p><span data-unit="studio">The studio has a strong air conditioner. </span><span data-unit="house">The big house uses a desert cooler, which cools gently without drying the air, plus central AC in the living room for the rare humid days.</span></p></details>
+      <details><summary>Can I work from there?</summary><p>Yes. There's Wi-Fi<span data-unit="house"> and a workspace in the big house</span>.</p></details>
       <details><summary>Can we host an event?</summary><p>Tzukim is a quiet village, so we don't host parties. Families and friends who come to rest are very welcome.</p></details>
-      <details><summary>What about the kitchen?</summary><p>We don't cook meat in the house. If you do, please use the glass dishes or disposables. The big house has no microwave; the studio does.</p></details>
+      <details><summary>What about the kitchen?</summary><p>We don't cook meat in the house. If you do, please use the glass dishes or disposables. <span data-only="house">The big house has no microwave.</span><span data-unit="all"> The big house has no microwave; the studio does.</span><span data-only="studio"> The studio has a microwave.</span></p></details>
       <details><summary>How do we book?</summary><p>Through Airbnb, where you'll find the current price, open dates and each unit's cancellation policy. Questions before you book? Message us on WhatsApp.</p></details>
     </div>
   </div>
@@ -248,8 +253,8 @@
         <h2 class="reveal">Come to Tzukim</h2>
         <p>Bookings are through Airbnb, along with prices and open dates. Ask us anything on WhatsApp before you book.</p>
         <div class="btnrow">
-          <a class="btn solid" href="https://www.airbnb.com/h/studio36zuqim" target="_blank" rel="noopener">Studio 36 on Airbnb</a>
-          <a class="btn solid" href="https://www.airbnb.com/h/zuqimhemphouse" target="_blank" rel="noopener">The Big House on Airbnb</a>
+          <a class="btn solid" data-unit="studio" href="https://www.airbnb.com/h/studio36zuqim" target="_blank" rel="noopener">Studio 36 on Airbnb</a>
+          <a class="btn solid" data-unit="house" href="https://www.airbnb.com/h/zuqimhemphouse" target="_blank" rel="noopener">The Big House on Airbnb</a>
           <a class="btn" href="https://wa.me/972546995623?text=Hi%2C%20we%27d%20like%20to%20ask%20about%20dates%20at%20the%20Tzukim%20Hemp%20House" target="_blank" rel="noopener">Ask Hila on WhatsApp</a>
         </div>
       </div>

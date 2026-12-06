@@ -180,3 +180,7 @@ footer .sig{font-family:var(--hand);font-size:2.6rem;color:var(--glow);line-heig
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* one-unit links (#house / #studio): hide the other unit, swap shared copy */
+body[data-unit="house"] [data-unit="studio"],body[data-unit="studio"] [data-unit="house"],body[data-unit] [data-unit="all"],body:not([data-unit="house"]) [data-only="house"],body:not([data-unit="studio"]) [data-only="studio"]{display:none!important}
+body[data-unit] .units{grid-template-columns:minmax(0,52rem);justify-content:center}
